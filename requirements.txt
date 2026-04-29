@@ -17,7 +17,7 @@ langchain-community==0.0.16
 langchain-groq==0.0.1
 langchain-openai==0.0.2
 langchain-google-genai==0.0.6
-faiss-cpu>=1.7.4
+faiss-cpu>=1.13.2
 pgvector>=0.2.4
 
 # Document Processing
