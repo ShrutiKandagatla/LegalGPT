@@ -465,46 +465,6 @@ docker compose up -d
 
 ---
 
-## 🎓 Interview Q&A Cheatsheet
-
-### Q: What is RAG and why did you use it?
-> **RAG (Retrieval-Augmented Generation)** grounds LLM answers in a specific document corpus. Instead of relying on the LLM's training data (which may be wrong or outdated), we first retrieve relevant chunks from Indian law documents, then pass those chunks as context to the LLM. This prevents hallucination — the LLM can only answer from what we provide.
-
-### Q: What is FAISS and why not just use a regular DB query?
-> **FAISS (Facebook AI Similarity Search)** is an optimized library for finding the most similar vectors from a large set. Text is converted to high-dimensional embeddings (numerical vectors), and FAISS does approximate nearest-neighbor search in milliseconds across thousands of documents. A regular SQL `LIKE` query can't understand semantic meaning — "arrest without warrant" and "custodial detention" are the same concept but different words.
-
-### Q: What is an embedding?
-> An **embedding** is a dense numerical vector representation of text. The `sentence-transformers/all-MiniLM-L6-v2` model converts text into a 384-dimensional vector where semantically similar sentences are geometrically close. FAISS compares these vectors using cosine similarity.
-
-### Q: Why FastAPI instead of Flask/Django?
-> FastAPI is **async-first** (built on ASGI/Starlette), making it better for I/O-heavy operations like LLM API calls. It has **automatic OpenAPI docs**, **Pydantic validation** built-in, and benchmarks show it's one of the fastest Python frameworks. Flask is sync by default; Django is heavier with its own ORM paradigm.
-
-### Q: How does JWT authentication work here?
-> On login, the server generates a signed **access token** (expires in 30 min) and a **refresh token** (expires in 7 days) using `PyJWT` with HS256 algorithm. Every protected API call includes `Authorization: Bearer <token>`. The server verifies the signature using the secret key without hitting the database, making auth **stateless and fast**. When the access token expires, the frontend calls `/auth/refresh` with the refresh token to get a new access token.
-
-### Q: What is LangChain and why use it?
-> **LangChain** is an orchestration framework for LLM applications. It provides standardized interfaces for different LLM providers (so you can swap Groq to Gemini to OpenAI with one config change), prompt templates, output parsers, and chain composition. It abstracts away provider-specific APIs.
-
-### Q: How do you prevent hallucination?
-> Three layers: (1) the **system prompt** explicitly instructs the LLM to only answer from the provided context, (2) the **temperature is set to 0** for deterministic, non-creative output, (3) if no relevant documents are retrieved, the system returns a **fallback response** saying it doesn't have information rather than guessing.
-
-### Q: What is Alembic?
-> **Alembic** is a database migration tool for SQLAlchemy. When the database schema changes (new table, new column), instead of manually altering the production DB, you write a migration script. Alembic tracks which migrations have been applied and runs only the new ones. `alembic upgrade head` applies all pending migrations.
-
-### Q: Why Redis?
-> Redis is used for (1) **rate limiting** — tracking request counts per IP in a sliding window, and (2) **temporary auth codes** — storing email verification tokens and password reset codes that expire after a few minutes. Redis is ideal because it's in-memory (fast), has native TTL (auto-expiry), and is atomic (no race conditions on counters).
-
-### Q: Why Expo for mobile?
-> **Expo** is a toolchain on top of React Native that handles native build configurations, over-the-air updates, and provides a library ecosystem (secure store, document picker, SQLite, etc.) without needing to manage native Xcode/Android Studio projects. **Expo Router** provides file-system-based routing (like Next.js) for React Native.
-
-### Q: What is Docker multi-stage build?
-> The `Dockerfile` uses **two stages**: Stage 1 (`builder`) installs all Python dependencies including build tools (gcc, libpq-dev). Stage 2 (`production`) copies only the compiled artifacts from stage 1 into a clean slim image. This produces a smaller final image without build tools, reducing the attack surface and image size.
-
-### Q: Why sentence-transformers instead of an API-based embedding?
-> `sentence-transformers/all-MiniLM-L6-v2` runs **completely locally** — zero cost, zero latency to an external API, and no data leaves the server. It's a 80MB model that produces high-quality 384-dim embeddings suitable for semantic search. For very large scale, API-based embeddings (OpenAI/Gemini) are configured as alternatives.
-
----
-
 ## 📄 License
 
 This project is for educational purposes. All legal documents used are from public Indian government sources.
