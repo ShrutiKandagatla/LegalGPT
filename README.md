@@ -1,4 +1,4 @@
-# ⚖️ LawGPT — Indian Law RAG Chatbot
+# ⚖️ LegalGPT — Indian Law RAG Chatbot
 
 > An AI-powered legal question-answering system grounded exclusively in Indian law documents, featuring a web frontend, mobile app, and a production-ready backend.
 
