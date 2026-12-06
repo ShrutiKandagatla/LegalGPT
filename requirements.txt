@@ -34,7 +34,7 @@ numpy==1.26.3
 # Database & Caching
 redis==5.0.1
 psycopg2-binary==2.9.9
-sqlalchemy==2.0.25
+sqlalchemy==2.0.49
 alembic>=1.13.0
 
 # Utilities
