@@ -18,7 +18,7 @@ langchain-groq==0.0.1
 langchain-openai==0.0.2
 langchain-google-genai==0.0.6
 faiss-cpu>=1.7.4
-pgvector>=0.2.4
+pgvector>=0.4.2
 
 # Document Processing
 PyMuPDF>=1.23.0
